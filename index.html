@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Vigilância</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<style>
+  body { margin: 0; background: #000; color: #0f0; font-family: monospace; }
+  #ui { position: fixed; top: 8px; left: 8px; z-index: 2; background: #000a; padding: 6px; }
+  button { font-family: monospace; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <button id="btnArduino">Ligar Arduino</button>
+  <button id="btnSom">Testar sem Arduino (som no PC)</button>
+  <label><input type="checkbox" id="semPir"> ignorar PIR</label>
+  <span id="estado"></span><br>
+  <small>d = mostrar/esconder imagem · c = esconder estes controlos</small>
+</div>
+
+<script>
+// ---------------- parâmetros para afinar ----------------
+const W = 160, H = 120;          // resolução de análise (pequena = rápido)
+const LIMIAR_PIXEL = 28;         // diferença de brilho que conta como "mudou"
+const MIN_PIXELS = 120;          // nº mínimo de pixéis alterados (sobe se disparar com ruído)
+const FREQ_MIN = 220, FREQ_MAX = 1760;
+const INTERVALO_TOM = 120;       // ms entre tons durante a passagem
+const DURACAO_TOM = 110;         // ms de cada tom
+const FIM_PASSAGEM = 1500;       // ms sem movimento = a pessoa saiu
+const ATRASO_REPETICAO = 3000;   // ms até começar a repetir o registo
+const JANELA_PIR = 2000;         // ms em que um PIR recente ainda conta
+const VELOCIDADE_FUNDO = 0.01;   // quão depressa o "fundo" se adapta
+
+// ---- modo do som ----
+const CONTINUO = true;           // true = som contínuo enquanto houver alguém; false = tons curtos
+const FREQ_FIXA = 440;           // Hz do som contínuo; põe null para o tom acompanhar a posição
+const REPETIR = false;           // true = repete o percurso depois de a pessoa sair
+// ---------------------------------------------------------
+
+let video, bg = null;
+let mostrarImagem = true;
+let cx = null, cy = null, contagem = 0;
+let mascara = new Uint8Array(W * H);
+
+// série
+let escritor = null;
+let pirAtivo = false, ultimoPir = -1e9;
+
+// áudio de teste (sem Arduino)
+let audioCtx = null;
+
+// estado da passagem
+let registo = [];                // [{t, f}]
+let inicioPassagem = null;
+let ultimoMovimento = 0, ultimoTom = 0;
+let aRepetir = [];               // [{due, f}]
+
+function setup() {
+  createCanvas(640, 480);
+  pixelDensity(1);
+  video = createCapture(VIDEO);
+  video.size(W, H);
+  video.hide();
+
+  document.getElementById('btnArduino').onclick = ligarArduino;
+  document.getElementById('btnSom').onclick = () => { iniciaAudio(); };
+}
+
+function keyPressed() {
+  if (key === 'd') mostrarImagem = !mostrarImagem;
+  if (key === 'c') {
+    const ui = document.getElementById('ui');
+    ui.style.display = ui.style.display === 'none' ? 'block' : 'none';
+  }
+}
+
+function iniciaAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+// ---------- som: Arduino (se ligado) ou altifalante do PC ----------
+function toca(f, ms = DURACAO_TOM) {
+  if (escritor) {
+    const cmd = `T,${Math.round(f)},${ms}\n`;
+    escritor.write(new TextEncoder().encode(cmd)).catch(() => {});
+  } else if (audioCtx) {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.frequency.value = f;
+    g.gain.value = 0.15;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + ms / 1000);
+  }
+}
+
+// ---------- Web Serial ----------
+async function ligarArduino() {
+  if (!('serial' in navigator)) {
+    alert('Este browser não tem Web Serial. Usa o Chrome ou o Edge.');
+    return;
+  }
+  try {
+    const porta = await navigator.serial.requestPort();
+    await porta.open({ baudRate: 115200 });
+    escritor = porta.writable.getWriter();
+    lerPorta(porta);
+  } catch (e) {
+    alert('Não consegui abrir a porta: ' + e.message +
+          '\n(Fecha o monitor série do PlatformIO, que ocupa a porta.)');
+  }
+}
+
+async function lerPorta(porta) {
+  const dec = new TextDecoderStream();
+  porta.readable.pipeTo(dec.writable);
+  const reader = dec.readable.getReader();
+  let buf = '';
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += value;
+    let i;
+    while ((i = buf.indexOf('\n')) >= 0) {
+      const linha = buf.slice(0, i).trim();
+      buf = buf.slice(i + 1);
+      if (linha === 'PIR,1') { pirAtivo = true; ultimoPir = millis(); }
+      else if (linha === 'PIR,0') { pirAtivo = false; }
+    }
+  }
+}
+
+// ---------- análise de movimento ----------
+function analisa() {
+  video.loadPixels();
+  const px = video.pixels;
+  if (!px || px.length < W * H * 4) return false;
+
+  if (!bg) {
+    bg = new Float32Array(W * H);
+    for (let i = 0; i < W * H; i++) {
+      bg[i] = 0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2];
+    }
+  }
+
+  let sx = 0, sy = 0, n = 0;
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      const g = 0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2];
+      if (Math.abs(g - bg[i]) > LIMIAR_PIXEL) {
+        mascara[i] = 1; sx += x; sy += y; n++;
+      } else {
+        mascara[i] = 0;
+      }
+      bg[i] += (g - bg[i]) * VELOCIDADE_FUNDO;
+    }
+  }
+  contagem = n;
+  if (n > MIN_PIXELS) { cx = sx / n; cy = sy / n; } else { cx = null; cy = null; }
+  return true;
+}
+
+function draw() {
+  background(0);
+  if (!analisa()) return;
+  const agora = millis();
+
+  const semPir = document.getElementById('semPir').checked;
+  const pirOk = semPir || pirAtivo || (agora - ultimoPir) < JANELA_PIR;
+  const presente = cx !== null && pirOk;
+
+  if (presente) {
+    ultimoMovimento = agora;
+    if (inicioPassagem === null) {
+      inicioPassagem = agora;
+      registo = [];
+      aRepetir = [];
+    }
+    // contínuo: renova o tom a cada 100 ms com 160 ms de duração (sobrepõe-se, sem falhas);
+    // quando a pessoa sai deixam de chegar comandos e o som acaba sozinho.
+    const intervalo = CONTINUO ? 100 : INTERVALO_TOM;
+    const duracao = CONTINUO ? 160 : DURACAO_TOM;
+    if (agora - ultimoTom >= intervalo) {
+      const f = (CONTINUO && FREQ_FIXA) ? FREQ_FIXA
+                : FREQ_MIN + (cx / W) * (FREQ_MAX - FREQ_MIN);
+      toca(f, duracao);
+      registo.push({ t: agora - inicioPassagem, f });
+      ultimoTom = agora;
+    }
+  } else if (inicioPassagem !== null && agora - ultimoMovimento > FIM_PASSAGEM) {
+    if (REPETIR && registo.length > 3) {
+      const base = agora + ATRASO_REPETICAO;
+      for (const r of registo) aRepetir.push({ due: base + r.t, f: r.f });
+    }
+    inicioPassagem = null;
+  }
+
+  // repetição do registo (o "arquivo" a falar)
+  while (aRepetir.length && aRepetir[0].due <= agora) {
+    toca(aRepetir.shift().f);
+  }
+
+  // ---- visualização (para afinar; esconde com a tecla d) ----
+  if (mostrarImagem) {
+    const k = width / W;
+    image(video, 0, 0, width, height);
+    noStroke(); fill(255, 0, 0, 90);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (mascara[y * W + x]) rect(x * k, y * k, k, k);
+    }
+    if (cx !== null) { fill(0, 255, 0); circle(cx * k, cy * k, 16); }
+  }
+
+  const estado = presente ? 'PRESENTE' : (cx !== null ? 'movimento (sem PIR)' : '-');
+  document.getElementById('estado').textContent =
+    ` ${estado} | PIR:${pirAtivo ? 1 : 0} | px:${contagem} | série:${escritor ? 'ligada' : 'não'}`;
+}
+</script>
+</body>
+</html>
