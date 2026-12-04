@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Vigilância</title>
 <script src="p5.min.js"></script>
+<script>if (typeof p5 === "undefined") { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"><\/script>'); }</script>
 <style>
   body { margin: 0; background: #000; color: #0f0; font-family: monospace; }
   #ui { position: fixed; top: 8px; left: 8px; z-index: 2; background: #000a; padding: 6px; }
@@ -31,7 +32,7 @@ const INTERVALO_TOM = 120;       // ms entre tons durante a passagem
 const DURACAO_TOM = 110;         // ms de cada tom
 const FIM_PASSAGEM = 1500;       // ms sem movimento = a pessoa saiu
 const ATRASO_REPETICAO = 3000;   // ms até começar a repetir o registo
-const JANELA_PIR = 2000;         // ms em que um PIR recente ainda conta
+const JANELA_PIR = 300;          // ms em que um PIR recente ainda conta
 const VELOCIDADE_FUNDO = 0.01;   // quão depressa o "fundo" se adapta
 
 // ---- modo do som ----
@@ -40,7 +41,7 @@ const FREQ_FIXA = 440;           // Hz do som contínuo; põe null para o tom ac
 const REPETIR = false;           // true = repete o percurso depois de a pessoa sair
 
 // ---- o que dispara o som ----
-const DETECAO = 'ambos';         // 'ambos' = sensor E câmara; 'sensor' = só o sensor; 'camara' = só a câmara
+const DETECAO = 'sensor';         // 'ambos' = sensor E câmara; 'sensor' = só o sensor; 'camara' = só a câmara
 
 // ---- onde sai o som ----
 const SOM_NO = 'pc';             // 'pc' = colunas do computador; 'arduino' = speaker ligado ao Arduino
@@ -234,7 +235,9 @@ function analisa() {
 function draw() {
   background(0);
   paraPC();
-  if (!analisa()) return;
+  // no modo 'sensor' a câmara só mostra a imagem: não analisa movimento
+  const camOk = (DETECAO === 'sensor') ? true : analisa();
+  if (!camOk) return;
   const agora = millis();
 
   const semPir = document.getElementById('semPir').checked;
