@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Vigilância</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<script src="p5.min.js"></script>
 <style>
   body { margin: 0; background: #000; color: #0f0; font-family: monospace; }
   #ui { position: fixed; top: 8px; left: 8px; z-index: 2; background: #000a; padding: 6px; }
@@ -15,6 +15,7 @@
 <div id="ui">
   <button id="btnArduino">Ligar Arduino</button>
   <button id="btnSom">Testar sem Arduino (som no PC)</button>
+  <select id="camera" title="Escolher câmara"></select>
   <label><input type="checkbox" id="semPir"> ignorar PIR</label>
   <span id="estado"></span><br>
   <small>d = mostrar/esconder imagem · c = esconder estes controlos</small>
@@ -37,6 +38,14 @@ const VELOCIDADE_FUNDO = 0.01;   // quão depressa o "fundo" se adapta
 const CONTINUO = true;           // true = som contínuo enquanto houver alguém; false = tons curtos
 const FREQ_FIXA = 440;           // Hz do som contínuo; põe null para o tom acompanhar a posição
 const REPETIR = false;           // true = repete o percurso depois de a pessoa sair
+
+// ---- o que dispara o som ----
+const DETECAO = 'ambos';         // 'ambos' = sensor E câmara; 'sensor' = só o sensor; 'camara' = só a câmara
+
+// ---- onde sai o som ----
+const SOM_NO = 'pc';             // 'pc' = colunas do computador; 'arduino' = speaker ligado ao Arduino
+const TIMBRE = 'square';         // 'square' = áspero (tipo alarme); 'sine' = suave
+const VOLUME = 0.12;             // 0 a 1
 // ---------------------------------------------------------
 
 let video, bg = null;
@@ -60,12 +69,42 @@ let aRepetir = [];               // [{due, f}]
 function setup() {
   createCanvas(640, 480);
   pixelDensity(1);
-  video = createCapture(VIDEO);
-  video.size(W, H);
-  video.hide();
+  iniciaCamara(null);
+  document.getElementById('camera').onchange = (e) => iniciaCamara(e.target.value);
 
   document.getElementById('btnArduino').onclick = ligarArduino;
   document.getElementById('btnSom').onclick = () => { iniciaAudio(); };
+}
+
+// ---------- câmara (escolha entre a do portátil e uma externa) ----------
+function iniciaCamara(id) {
+  if (video) {
+    try { video.elt.srcObject.getTracks().forEach(t => t.stop()); } catch (e) {}
+    video.remove();
+  }
+  bg = null;
+  const pedido = { video: id ? { deviceId: { exact: id } } : true, audio: false };
+  video = createCapture(pedido, listaCameras);
+  video.size(W, H);
+  video.hide();
+}
+
+async function listaCameras() {
+  try {
+    const todos = await navigator.mediaDevices.enumerateDevices();
+    const cams = todos.filter(d => d.kind === 'videoinput');
+    const sel = document.getElementById('camera');
+    sel.innerHTML = '';
+    cams.forEach((d, i) => {
+      const o = document.createElement('option');
+      o.value = d.deviceId;
+      o.textContent = d.label || ('Câmara ' + (i + 1));
+      sel.appendChild(o);
+    });
+    const faixa = video.elt.srcObject && video.elt.srcObject.getVideoTracks()[0];
+    const ativa = faixa && faixa.getSettings().deviceId;
+    if (ativa) sel.value = ativa;
+  } catch (e) {}
 }
 
 function keyPressed() {
@@ -83,16 +122,44 @@ function iniciaAudio() {
 
 // ---------- som: Arduino (se ligado) ou altifalante do PC ----------
 function toca(f, ms = DURACAO_TOM) {
-  if (escritor) {
+  if (SOM_NO === 'arduino' && escritor) {
     const cmd = `T,${Math.round(f)},${ms}\n`;
     escritor.write(new TextEncoder().encode(cmd)).catch(() => {});
   } else if (audioCtx) {
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    o.frequency.value = f;
-    g.gain.value = 0.15;
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime + ms / 1000);
+    tocaPC(f, ms);
+  }
+}
+
+// som no computador: um único oscilador que se mantém enquanto chegam pedidos
+let oscPC = null, ganhoPC = null, ultimoPC = 0, duracaoPC = 0;
+
+function tocaPC(f, ms) {
+  const t = audioCtx.currentTime;
+  if (!oscPC) {
+    oscPC = audioCtx.createOscillator();
+    ganhoPC = audioCtx.createGain();
+    oscPC.type = TIMBRE;
+    oscPC.frequency.value = f;
+    ganhoPC.gain.setValueAtTime(0, t);
+    ganhoPC.gain.linearRampToValueAtTime(VOLUME, t + 0.03);
+    oscPC.connect(ganhoPC);
+    ganhoPC.connect(audioCtx.destination);
+    oscPC.start();
+  } else {
+    oscPC.frequency.setTargetAtTime(f, t, 0.02);
+  }
+  ultimoPC = millis();
+  duracaoPC = ms;
+}
+
+function paraPC() {
+  if (oscPC && millis() - ultimoPC > duracaoPC + 60) {
+    const t = audioCtx.currentTime;
+    ganhoPC.gain.cancelScheduledValues(t);
+    ganhoPC.gain.setValueAtTime(ganhoPC.gain.value, t);
+    ganhoPC.gain.linearRampToValueAtTime(0, t + 0.05);
+    oscPC.stop(t + 0.06);
+    oscPC = null; ganhoPC = null;
   }
 }
 
@@ -102,6 +169,7 @@ async function ligarArduino() {
     alert('Este browser não tem Web Serial. Usa o Chrome ou o Edge.');
     return;
   }
+  iniciaAudio();
   try {
     const porta = await navigator.serial.requestPort();
     await porta.open({ baudRate: 115200 });
@@ -165,12 +233,17 @@ function analisa() {
 
 function draw() {
   background(0);
+  paraPC();
   if (!analisa()) return;
   const agora = millis();
 
   const semPir = document.getElementById('semPir').checked;
-  const pirOk = semPir || pirAtivo || (agora - ultimoPir) < JANELA_PIR;
-  const presente = cx !== null && pirOk;
+  const pirSinal = pirAtivo || (agora - ultimoPir) < JANELA_PIR;
+  const camSinal = cx !== null;
+  let presente;
+  if (DETECAO === 'sensor') presente = pirSinal;
+  else if (DETECAO === 'camara' || semPir) presente = camSinal;
+  else presente = pirSinal && camSinal;
 
   if (presente) {
     ultimoMovimento = agora;
@@ -185,7 +258,7 @@ function draw() {
     const duracao = CONTINUO ? 160 : DURACAO_TOM;
     if (agora - ultimoTom >= intervalo) {
       const f = (CONTINUO && FREQ_FIXA) ? FREQ_FIXA
-                : FREQ_MIN + (cx / W) * (FREQ_MAX - FREQ_MIN);
+                : (cx !== null ? FREQ_MIN + (cx / W) * (FREQ_MAX - FREQ_MIN) : FREQ_MIN);
       toca(f, duracao);
       registo.push({ t: agora - inicioPassagem, f });
       ultimoTom = agora;
