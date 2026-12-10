@@ -44,8 +44,8 @@ A intenção é essencialmente artística e expressiva, não procurando resolver
 
 | Sentido | O que circula pela porta série | Exemplo |
 |---------|--------------------------------|---------|
-| Computador → Arduino (input) | [ex.: tecla premida, volume do microfone, dados da webcam] | [o que provoca no objeto] |
-| Arduino → Computador (output) | [ex.: valor do sensor enviado com `Serial.println()`] | [o que aparece no ecrã / projetor / som] |
+| Computador → Arduino (input) | Nenhum dado em funcionamento. O cabo USB só alimenta o arduino e serve para carregar o código | - |
+| Arduino → Computador (output) | O estado do sensor, sempre que o sensor deteta movimento surge a mensagem `Montion detected!` e que o movimento acaba surge `Motion stopped!` | O programa no Chrome recebe a mensagem e liga ou desliga o apito nas colunas. No ecrã, junto à imagem da webcam aparece o estado (PIR:1 e a última mensagem recebida) |
 
 - **Sketch p5.js:** [link para o repositório]
 - **GitHub Pages:** [link para a página]
