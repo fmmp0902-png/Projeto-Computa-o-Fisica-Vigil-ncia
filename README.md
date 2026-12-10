@@ -12,9 +12,9 @@
 
 ## a) Conceito / Motivação
 
-[O objeto surge da intenção de questionar a relação que estabelecemos com a tecnologia e a forma como esta influencia a nossa perceção de privacidade e segurança. Destina-se a qualquer pessoa que interaja com a instalação, colocando-a numa situação em que se sente observada, mesmo sem existir uma vigilância real por parte da câmara. A escolha de utilizar uma câmara visível e um detetor de movimento discreto procura explorar a diferença entre aquilo que vemos e aquilo que desconhecemos, criando uma falsa sensação de controlo e observação.
+O objeto surge da intenção de questionar a relação que estabelecemos com a tecnologia e a forma como esta influencia a nossa perceção de privacidade e segurança. Destina-se a qualquer pessoa que interaja com a instalação, colocando-a numa situação em que se sente observada, mesmo sem existir uma vigilância real por parte da câmara. A escolha de utilizar uma câmara visível e um detetor de movimento discreto procura explorar a diferença entre aquilo que vemos e aquilo que desconhecemos, criando uma falsa sensação de controlo e observação.
 
-A intenção é essencialmente artística e expressiva, não procurando resolver um problema concreto, mas provocar desconforto, dúvida e reflexão. Pretende-se que o público questione o funcionamento dos dispositivos tecnológicos que o rodeiam e a facilidade com que acredita estar a ser observado ou controlado. O objeto procura demonstrar que, por vezes, a simples possibilidade de estarmos a ser vigiados é suficiente para condicionar o nosso comportamento, mesmo quando essa vigilância não acontece verdadeiramente.]
+A intenção é essencialmente artística e expressiva, não procurando resolver um problema concreto, mas provocar desconforto, dúvida e reflexão. Pretende-se que o público questione o funcionamento dos dispositivos tecnológicos que o rodeiam e a facilidade com que acredita estar a ser observado ou controlado. O objeto procura demonstrar que, por vezes, a simples possibilidade de estarmos a ser vigiados é suficiente para condicionar o nosso comportamento, mesmo quando essa vigilância não acontece verdadeiramente.
 
 ## b) Referências
 
@@ -30,10 +30,13 @@ A intenção é essencialmente artística e expressiva, não procurando resolver
 
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
-| Arduino UNO | 1 | Microcontrolador (MCU) | — |
-| [ex.: LDR + resistência 10 kΩ] | [1] | [o que sente] | Input |
-| [ex.: LED + resistência 220 Ω] | [1] | [o que faz] | Output |
-| [ex.: breadboard, fios, cabo USB] | [—] | [ligações e alimentação] | — |
+| Arduino UNO R3 | 1 | Microcontrolador (MCU) | — |
+| Grove Base Shield V2| [1] | Placa de expansão encaixada no Arduino. Dá conectores Grove de 4 pinos que simplificam as ligações e dispensam a breadboard | — |
+| Sensor RCWL-0516 | [1] | Deteta o movimento de pessoas na zona de passagem. Põe o sinal em HIGH enquanto há movimento, e o Arduino lê-o no pino digital 8 (porta Grove D8| Input |
+| Webcam NGS Megapixel  | [1] | Capta o espaço e mostra-o em tempo real no ecrã do computador. É ligada por USB diretamente no computador e não participa na deteção de movimento de pessoas | Output |
+| Colunas do computador | [1] | Emitem o apito contínuo enquanto o sensor deteta o movimento| Output |
+| Cabos Grove | [4] | Liga o sensor à porta D8 do shield | — |
+| Cabo USB A-B | [1] | Liga o Arduino ao computador | — |
 
 ### Ligação ao computador (se existir)
 
