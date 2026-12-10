@@ -4,7 +4,7 @@
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
-**Dupla:** [Nome 1] · [Nome 2]\
+**Dupla:** [Filipa Puna] · [Matilde Brandão]\
 **Turma:** [TJ / TL / TM]\
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
