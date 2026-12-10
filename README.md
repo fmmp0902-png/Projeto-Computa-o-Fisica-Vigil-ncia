@@ -5,7 +5,7 @@
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
 **Dupla:** [Filipa Puna] · [Matilde Brandão]\
-**Turma:** [TJ / TL / TM]\
+**Turma:** [TL]\
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
 ---
@@ -18,8 +18,8 @@
 
 [Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
 
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
+- **[ LOZANO-HEMMER- Zoom Pavilion ](https://www.lozano-hemmer.com/zoom_pavilion.php)** — [Oque mais nos interessou e inspirou nesta instalação, é a análise e deteção feita pelas câmaras, e que nos é demonstrada ao mesmo tempo, e por estarmos constantemente a ser observados, torna-se desconfortável e inquietante para o espetador.]
+- **[LOZANO-HEMMER- Recognition](https://www.lozano-hemmer.com/recognition.php)** — [Desta peça retirámos como a análise e reconhecimento facial pode ser demonstrada, e da dimensão e potencial que pode ter.]
 
 ![Referência visual](media/referencia-01.jpg)
 
