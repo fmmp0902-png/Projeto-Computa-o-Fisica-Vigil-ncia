@@ -53,9 +53,8 @@ A intenção é essencialmente artística e expressiva, não procurando resolver
 
 ## Esquema do circuito
 
-[Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
+![[WhatsApp Image 2026-12-11 at 16.53.42.jpeg]]
 
-![Esquema do circuito](media/esquema.png)
 
 | Pino do Arduino | Ligado a |
 |-----------------|----------|
@@ -134,8 +133,6 @@ a cada imagem desenhada:
 ```
 
 ### Calibração
-
-[Valores lidos no Serial Monitor e limiares escolhidos.]
 
 | Situação | Valor lido |
 |----------|-----------:|
