@@ -13,7 +13,6 @@
 ## a) Conceito / Motivação
 
 O objeto surge da intenção de questionar a relação que estabelecemos com a tecnologia e a forma como esta influencia a nossa perceção de privacidade e segurança. Destina-se a qualquer pessoa que interaja com a instalação, colocando-a numa situação em que se sente observada, mesmo sem existir uma vigilância real por parte da câmara. A escolha de utilizar uma câmara visível e um detetor de movimento discreto procura explorar a diferença entre aquilo que vemos e aquilo que desconhecemos, criando uma falsa sensação de controlo e observação.
-
 A intenção é essencialmente artística e expressiva, não procurando resolver um problema concreto, mas provocar desconforto, dúvida e reflexão. Pretende-se que o público questione o funcionamento dos dispositivos tecnológicos que o rodeiam e a facilidade com que acredita estar a ser observado ou controlado. O objeto procura demonstrar que, por vezes, a simples possibilidade de estarmos a ser vigiados é suficiente para condicionar o nosso comportamento, mesmo quando essa vigilância não acontece verdadeiramente.
 
 ## b) Referências
@@ -170,10 +169,12 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 [Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
 
-- **Iteração 1:** [ Primeiramente pretendiamos combinar a câmara externa, um sensor de movimento e um speaker. A ideia seria a câmara detetar o movimento e o sensor confirmar a presença, o speaker que estaria ligado ao Arduino, emitia o som. ]
-- **Iteração 2:** [ Acabámos por descartar a utilização do speaker e optámos por utilizar as colunas do computador, com um oscilador do navegador. Desta forma simplificámos a montagem, ficando só com o sensor de movimento e a câmara. ]
-
-- **Iteração 3:** [ Nos testes, ]
+- **Iteração 1:** [Primeiramente pretendiamos combinar a câmara externa, um sensor de movimento e um speaker. A ideia seria a câmara detetar o movimento e o sensor confirmar a presença, o speaker que estaria ligado ao Arduino, emitia o som.]
+- **Iteração 2:** [Acabámos por descartar a utilização do speaker e optámos por utilizar as colunas do computador, com um oscilador do navegador. Desta forma simplificámos a montagem, ficando só com o sensor de movimento e a câmara.]
+- **Iteração 3:** [Depois de alguns teste, definimos que o que iria detetar o movimento seria o sensor e não a câmara, provocando mais desconforto ao observador. A câmara continua ligada, no entanto não deteta movimento servindo apenas como objeto que provoca quem por ali passa.]
+- **Iteração 4:** [Para facilitar a conexão dos fios ao Arduino, acrescentámos um Grove Base Shield V2 que permite ligar o sensor com um unico conjunto de fios ao invés de 4 fios soltos nos pinos do Arduino]
+- **Iteração 5:** [Acrescentámos também um LED ao pino 4, que acende enquanto o sensor deteta movimento. Serve como uma confirmação no circuito para testar o sensor antes de ligar a página.]
+- **Dificuldades:** [Tivemos dificuldade inicial no código porque não entendíamos onde estava o erro, após conversar-mos com o professor entemos oque tinha de alterar e acrescentar e desta forma conseguimos ( ainda com alguma dificuldade e demora) conectar o necessário.]
 
 ## Uso de IA
 
