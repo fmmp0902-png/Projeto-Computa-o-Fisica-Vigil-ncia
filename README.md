@@ -69,7 +69,8 @@ A intenção é essencialmente artística e expressiva, não procurando resolver
 
 O Arduino lê o sensor e avisa o computador pela porta série sempre que o estado do movimento muda. O computador, através de uma página web em p5.js aberta no Chrome, recebe essas mensagens e emite o apito nas colunas.
 
-`void setup() {
+```cpp
+void setup() {
   pinMode(led, OUTPUT);      // initalize LED as an output
   pinMode(sensor, INPUT);    // initialize sensor as an input
   Serial.begin(115200);        // initialize serial
@@ -92,7 +93,8 @@ void loop(){
         state = LOW;       // update variable state to LOW
     }
   }
-}`
+}
+``
 
 ```text
  setup()   (uma vez)
