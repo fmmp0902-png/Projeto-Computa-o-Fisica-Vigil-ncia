@@ -94,7 +94,7 @@ void loop(){
     }
   }
 }
-``
+```
 
 ```text
  setup()   (uma vez)
@@ -109,6 +109,27 @@ loop()    (repete continuamente)
         SE o estado anterior era LOW: envia "Motion detected!" e guarda estado = HIGH
   SENÃO apaga o LED
         SE o estado anterior era HIGH: envia "Motion stopped!" e guarda estado = LOW
+```
+A mensagem só é enviada quando o estado muda, para não repetir o mesmo aviso a cada volta do `loop()`
+
+```cpp
+if (linha === 'PIR,1' || /detected/i.test(linha)) { pirAtivo = true; ultimoPir = millis(); }
+else if (linha === 'PIR,0' || /stopped/i.test(linha)) { pirAtivo = false; }
+const pirSinal = pirAtivo || (agora - ultimoPir) < JANELA_PIR;
+if (DETECAO === 'sensor') presente = pirSinal;
+if (agora - ultimoTom >= intervalo) {
+  toca(f, duracao);
+  ultimoTom = agora;
+}
+``
+```text
+ao receber "Motion detected!"  →  sensor ativo
+ao receber "Motion stopped!"   →  sensor inativo
+
+a cada imagem desenhada:
+  SE o sensor está ativo (ou esteve nos últimos 300 ms)
+  ENTÃO mantém um apito contínuo de 440 Hz
+  SENÃO pára o som
 ```
 
 ### Calibração
@@ -129,8 +150,12 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 [Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
 
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado: circuito, parte do código, biblioteca…]
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado]
+- **[All About RCWL-0516 Microwave Radar Motion Sensor](https://projecthub.arduino.cc/tarantula3/all-about-rcwl-0516-microwave-radar-motion-sensor-5aa86d)** — [Para dar início ao trabalho, aproveitámos o exemplo de código disponibilizado no site para, principalmente, perceber como funcionava o sensor de movimento RCWL-0516, e como poderia ser usado no nosso trabalho. ]
+- **[Web Serial (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)** — [Utilizámos para perceber como ligar o Chrome ao Arduino pela porta série USB. Usámos para perceber como a página iria receber a mensagem "Motion detected!" e "Motion stopped!" ]
+- **[Web Audio (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)** — [Serviu para criarmos o apito no computador. Usámos também um controlo de volume para o som começar e acabar sem estalidos]
+- **[p5.js createCapture()](https://p5js.org/reference/p5/createCapture/)** — [Usámos para mostrar no ecrã do computador a imagem da Webcam.]
+- **[PlatformIO Docs monitor_speed](https://docs.piolabs.com/reference/platformio-ini/env/monitor-speed)** — [Definimos no platform.ini a velocidade da porta série (115200), igual á do código do Arduino]
+- **[Grove Basae Shield V2](https://wiki.seeedstudio.com/Base_Shield_V2/)** — [Ligámos o sensor e o LED ás portas Grove D8 e D4]
 
 ## Registo do protótipo
 
