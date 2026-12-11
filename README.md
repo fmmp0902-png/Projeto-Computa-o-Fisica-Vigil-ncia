@@ -150,12 +150,12 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ## e) Referências técnicas
 
-- **[All About RCWL-0516 Microwave Radar Motion Sensor](https://projecthub.arduino.cc/tarantula3/all-about-rcwl-0516-microwave-radar-motion-sensor-5aa86d)** — [Para dar início ao trabalho, aproveitámos o exemplo de código disponibilizado no site para, principalmente, perceber como funcionava o sensor de movimento RCWL-0516, e como poderia ser usado no nosso trabalho. ]
-- **[Web Serial (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)** — [Utilizámos para perceber como ligar o Chrome ao Arduino pela porta série USB. Usámos para perceber como a página iria receber a mensagem "Motion detected!" e "Motion stopped!" ]
-- **[Web Audio (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)** — [Serviu para criarmos o apito no computador. Usámos também um controlo de volume para o som começar e acabar sem estalidos]
-- **[p5.js createCapture()](https://p5js.org/reference/p5/createCapture/)** — [Usámos para mostrar no ecrã do computador a imagem da Webcam.]
-- **[PlatformIO Docs monitor_speed](https://docs.piolabs.com/reference/platformio-ini/env/monitor-speed)** — [Definimos no platform.ini a velocidade da porta série (115200), igual á do código do Arduino]
-- **[Grove Basae Shield V2](https://wiki.seeedstudio.com/Base_Shield_V2/)** — [Ligámos o sensor e o LED ás portas Grove D8 e D4]
+- **[All About RCWL-0516 Microwave Radar Motion Sensor](https://projecthub.arduino.cc/tarantula3/all-about-rcwl-0516-microwave-radar-motion-sensor-5aa86d)** — Para dar início ao trabalho, aproveitámos o exemplo de código disponibilizado no site para, principalmente, perceber como funcionava o sensor de movimento RCWL-0516, e como poderia ser usado no nosso trabalho. 
+- **[Web Serial (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)** — Utilizámos para perceber como ligar o Chrome ao Arduino pela porta série USB. Usámos para perceber como a página iria receber a mensagem "Motion detected!" e "Motion stopped!" 
+- **[Web Audio (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)** — Serviu para criarmos o apito no computador. Usámos também um controlo de volume para o som começar e acabar sem estalidos
+- **[p5.js createCapture()](https://p5js.org/reference/p5/createCapture/)** — Usámos para mostrar no ecrã do computador a imagem da Webcam.
+- **[PlatformIO Docs monitor_speed](https://docs.piolabs.com/reference/platformio-ini/env/monitor-speed)** — Definimos no platform.ini a velocidade da porta série (115200), igual á do código do Arduino
+- **[Grove Basae Shield V2](https://wiki.seeedstudio.com/Base_Shield_V2/)** — Ligámos o sensor e o LED ás portas Grove D8 e D4
 
 ## Registo do protótipo
 
@@ -167,13 +167,11 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ## Processo
 
-[Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
-
-- **Iteração 1:** [Primeiramente pretendiamos combinar a câmara externa, um sensor de movimento e um speaker. A ideia seria a câmara detetar o movimento e o sensor confirmar a presença, o speaker que estaria ligado ao Arduino, emitia o som.]
-- **Iteração 2:** [Acabámos por descartar a utilização do speaker e optámos por utilizar as colunas do computador, com um oscilador do navegador. Desta forma simplificámos a montagem, ficando só com o sensor de movimento e a câmara.]
-- **Iteração 3:** [Depois de alguns teste, definimos que o que iria detetar o movimento seria o sensor e não a câmara, provocando mais desconforto ao observador. A câmara continua ligada, no entanto não deteta movimento servindo apenas como objeto que provoca quem por ali passa.]
-- **Iteração 4:** [Para facilitar a conexão dos fios ao Arduino, acrescentámos um Grove Base Shield V2 que permite ligar o sensor com um unico conjunto de fios ao invés de 4 fios soltos nos pinos do Arduino]
-- **Iteração 5:** [Acrescentámos também um LED ao pino 4, que acende enquanto o sensor deteta movimento. Serve como uma confirmação no circuito para testar o sensor antes de ligar a página.]
+- **Iteração 1:** Primeiramente pretendiamos combinar a câmara externa, um sensor de movimento e um speaker. A ideia seria a câmara detetar o movimento e o sensor confirmar a presença, o speaker que estaria ligado ao Arduino, emitia o som.
+- **Iteração 2:** Acabámos por descartar a utilização do speaker e optámos por utilizar as colunas do computador, com um oscilador do navegador. Desta forma simplificámos a montagem, ficando só com o sensor de movimento e a câmara.
+- **Iteração 3:** Depois de alguns teste, definimos que o que iria detetar o movimento seria o sensor e não a câmara, provocando mais desconforto ao observador. A câmara continua ligada, no entanto não deteta movimento servindo apenas como objeto que provoca quem por ali passa.
+- **Iteração 4:** Para facilitar a conexão dos fios ao Arduino, acrescentámos um Grove Base Shield V2 que permite ligar o sensor com um unico conjunto de fios ao invés de 4 fios soltos nos pinos do Arduino.
+- **Iteração 5:** Acrescentámos também um LED ao pino 4, que acende enquanto o sensor deteta movimento. Serve como uma confirmação no circuito para testar o sensor antes de ligar a página.
 - **Dificuldades:** Tivemos dificuldade inicial no código porque não entendíamos onde estava o erro, após conversar-mos com o professor entemos oque tinha de alterar e acrescentar e desta forma conseguimos ( ainda com alguma dificuldade e demora) conectar o necessário.
 
 ## Uso de IA
@@ -187,6 +185,9 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 1. Clonar o repositório e abri-lo no VSCode com a extensão **PlatformIO** (**PIO Home → Projects → Add Existing**).
 2. Montar o circuito segundo o [esquema](#esquema-do-circuito).
 3. Ligar o Arduino por USB e fazer **Upload**.
-4. Abrir o **Serial Monitor** (9600 baud) para ver os valores lidos.
+4. Abrir o **Serial Monitor** (**115200 baud**) e confirmar que aparecem `Motion detected!`e `Motion stopped!`. Depois **fechar o Serial Monitor** para que não ocupe a porta.
+5. Ligar a webcam por USB ao computador. Abrir o `index.html` com o Live Server no Chrome ou no Edge.
+6. Aceitar o acesso à câmara, escolher a câmara na lista, clicar em "Ligar Arduino" e escolher a porta do Arduino.
+7. Passar á frente do sensor, saio um apito do computador sempre que haja movimento.
 
 Guia completo: [Computação Física com Arduino](https://hacktoimprove.com/classes/Recursos/ComputacaoFisicaArduino/)
