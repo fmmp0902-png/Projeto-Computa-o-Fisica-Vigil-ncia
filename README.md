@@ -74,7 +74,6 @@ O Arduino lê o sensor e avisa o computador pela porta série sempre que o estad
   pinMode(sensor, INPUT);    // initialize sensor as an input
   Serial.begin(115200);        // initialize serial
 }
-
 void loop(){
   val = digitalRead(sensor);   // read sensor value
   if (val == HIGH) {           // check if the sensor is HIGH
