@@ -48,8 +48,8 @@ Como proposta de instalação, queremos convidar o observador a refletir sobre a
 | Computador → Arduino (input) | Nenhum dado em funcionamento. O cabo USB só alimenta o arduino e serve para carregar o código | - |
 | Arduino → Computador (output) | O estado do sensor, sempre que o sensor deteta movimento surge a mensagem `Montion detected!` e que o movimento acaba surge `Motion stopped!` | O programa no Chrome recebe a mensagem e liga ou desliga o apito nas colunas. No ecrã, junto à imagem da webcam aparece o estado (PIR:1 e a última mensagem recebida) |
 
-- **Sketch p5.js:** [link para o repositório]
-- **GitHub Pages:** [link para a página]
+- **Sketch p5.js:** [https://fmmp0902-png.github.io/Projeto-Computa-o-Fisica-Vigil-ncia/]
+- **GitHub Pages:** [https://github.com/fmmp0902-png/Projeto-Computa-o-Fisica-Vigil-ncia#esquema-do-circuito]
 
 ## Esquema do circuito
 
@@ -133,8 +133,6 @@ a cada imagem desenhada:
 
 ### Calibração
 
-[Valores lidos no Serial Monitor e limiares escolhidos.]
-
 | Situação | Valor lido |
 |----------|-----------:|
 | Sem movimentos à frente do sensor |  LOW (0) Sem mensagens no Serial Monitor  |
@@ -157,8 +155,6 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 - **[Grove Basae Shield V2](https://wiki.seeedstudio.com/Base_Shield_V2/)** — Ligámos o sensor e o LED ás portas Grove D8 e D4
 
 ## Registo do protótipo
-
-[Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
 
 ![Protótipo em uso](Prototipo1.jpeg)
 ![Protótipo em uso](Prototipo2.jpeg)
