@@ -1,6 +1,6 @@
 # [Nome do projeto]
 
-> [Um objeto que provoca uma sensação de vigilância e desconforto quando deteta a presença de alguém, para questionar a nossa relação com a tecnologia, a privacidade e o controlo.]
+> Um objeto que provoca uma sensação de vigilância e desconforto quando deteta a presença de alguém, para questionar a nossa relação com a tecnologia, a privacidade e o controlo.
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
