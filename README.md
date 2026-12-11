@@ -33,14 +33,15 @@ A intenção é essencialmente artística e expressiva, não procurando resolver
 | Arduino UNO R3 | 1 | Microcontrolador (MCU) | — |
 | Grove Base Shield V2| [1] | Placa de expansão encaixada no Arduino. Dá conectores Grove de 4 pinos que simplificam as ligações e dispensam a breadboard | — |
 | Sensor RCWL-0516 | [1] | Deteta o movimento de pessoas na zona de passagem. Põe o sinal em HIGH enquanto há movimento, e o Arduino lê-o no pino digital 8 (porta Grove D8| Input |
+| LED Socket Kit | [1] | Indicador visual: acende (pino 4) enquanto o sensor deteta movimento e apaga quando deixa de detetar
+| Output |
 | Webcam NGS Megapixel  | [1] | Capta o espaço e mostra-o em tempo real no ecrã do computador. É ligada por USB diretamente no computador e não participa na deteção de movimento de pessoas | Output |
 | Colunas do computador | [1] | Emitem o apito contínuo enquanto o sensor deteta o movimento| Output |
 | Cabos Grove | [4] | Liga o sensor à porta D8 do shield | — |
+| Cabos Grove | [4] | Liga o LED à porta D4 do shield | — |
 | Cabo USB A-B | [1] | Liga o Arduino ao computador | — |
 
 ### Ligação ao computador (se existir)
-
-[Apagar esta secção se o projeto não usar o computador.]
 
 | Sentido | O que circula pela porta série | Exemplo |
 |---------|--------------------------------|---------|
