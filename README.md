@@ -92,8 +92,8 @@ void loop(){
         state = LOW;       // update variable state to LOW
     }
   }
-}
-`
+}`
+
 ```text
  setup()   (uma vez)
   configura o pino 4 como saída (LED)
