@@ -16,6 +16,8 @@ O objeto surge da intenção de questionar a relação que estabelecemos com a t
 
 A intenção é essencialmente artística e expressiva, não procurando resolver um problema concreto, mas provocar desconforto, dúvida e reflexão. Pretende-se que o público questione o funcionamento dos dispositivos tecnológicos que o rodeiam e a facilidade com que acredita estar a ser observado ou controlado. O objeto procura demonstrar que, por vezes, a simples possibilidade de estarmos a ser vigiados é suficiente para condicionar o nosso comportamento, mesmo quando essa vigilância não acontece verdadeiramente.
 
+Como proposta de instalação, queremos convidar o observador a refletir sobre a presença destas tecnologias que nos rodeiam. Desta forma, o visitante entraria num espaço expositivo com várias câmaras espalhadas pelas paredes e teto, todas a apontar para o centro da sala. Enquanto circula no espaço, apercebe-se que os seus movimentos provocam um apito agudo, sem conseguir compreender de onde virá esse som. Ao mesmo tempo, e durante a sua participação na instalação, questiona-se se estará realmente a ser filmado ou se as câmaras estarão desligadas. Para tal efeito, seria necessário um sensor com detecção de movimentos humanos com maior alcance e mais câmaras no espaço.
+
 ## b) Referências
 
 
@@ -53,8 +55,9 @@ A intenção é essencialmente artística e expressiva, não procurando resolver
 
 ## Esquema do circuito
 
-![[WhatsApp Image 2026-12-11 at 16.53.42.jpeg]]
+[Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
 
+![Esquema do circuito](media/esquema.png)
 
 | Pino do Arduino | Ligado a |
 |-----------------|----------|
@@ -134,6 +137,8 @@ a cada imagem desenhada:
 
 ### Calibração
 
+[Valores lidos no Serial Monitor e limiares escolhidos.]
+
 | Situação | Valor lido |
 |----------|-----------:|
 | Sem movimentos à frente do sensor |  LOW (0) Sem mensagens no Serial Monitor  |
@@ -157,11 +162,11 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ## Registo do protótipo
 
-COLOCAR IMAGENS!- nota matilde 
+[Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
 
 ![Protótipo em uso](media/prototipo-01.jpg)
 
-**Vídeo:** [https://youtu.be/Ol068-DBCZk?is=dTWo9QBZUKSErTXL`] 
+**Vídeo:** [https://youtu.be/Ol068-DBCZk?is=dTWo9QBZUKSErTXL`]
 
 ## Processo
 
