@@ -160,7 +160,9 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 [Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
 
-![Protótipo em uso](media/prototipo-01.jpg)
+![Protótipo em uso](Prototipo1.jpeg)
+![Protótipo em uso](Prototipo2.jpeg)
+![Protótipo em uso](Prototipo3.jpeg)
 
 **Vídeo:** [https://youtu.be/Ol068-DBCZk?is=dTWo9QBZUKSErTXL`]
 
