@@ -19,7 +19,7 @@ A intenção é essencialmente artística e expressiva, não procurando resolver
 ## b) Referências
 
 
-- **[ LOZANO-HEMMER- Zoom Pavilion ](https://www.lozano-hemmer.com/zoom_pavilion.php)** — [Oque mais nos interessou e inspirou nesta instalação, é a análise e deteção feita pelas câmaras, e que nos é demonstrada ao mesmo tempo, e por estarmos constantemente a ser observados, torna-se desconfortável e inquietante para o espetador.]
+- **[ LOZANO-HEMMER- Zoom Pavilion ](https://www.lozano-hemmer.com/zoom_pavilion.php)** — [O que mais nos interessou e inspirou nesta instalação, é a análise e deteção feita pelas câmaras, e que nos é demonstrada ao mesmo tempo, e por estarmos constantemente a ser observados, torna-se desconfortável e inquietante para o espetador.]
 - **[LOZANO-HEMMER- Recognition](https://www.lozano-hemmer.com/recognition.php)** — [Desta peça retirámos como a análise e reconhecimento facial pode ser demonstrada, e da dimensão e potencial que pode ter.]
 
 ![Referência visual](media/referencia-01.jpg)
@@ -139,17 +139,17 @@ a cada imagem desenhada:
 
 | Situação | Valor lido |
 |----------|-----------:|
-| [ex.: luz ambiente] | [ ] |
-| [ex.: sensor tapado] | [ ] |
-| **Limiar escolhido** | **[ ]** |
+| [Sem movimentos à frente do sensor] | [ LOW (0) Sem mensagens no Serial Monitor ] |
+| [Movimento à frente do sensor] | [ HIGH (1) aparece `Motion detected!`] |
+| [Movimento termina] | [ LOW (0) aparece `Motion stopped!`] |
+| [LED (Pino 4)] | [ Apagado sem movimento e acesso quando o sensor está em HIGH ] |
+| **Limiar escolhido** | **[ Não aplicável (saída digital) ]** |
 
 ### Código
 
 O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está comentado.
 
 ## e) Referências técnicas
-
-[Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
 
 - **[All About RCWL-0516 Microwave Radar Motion Sensor](https://projecthub.arduino.cc/tarantula3/all-about-rcwl-0516-microwave-radar-motion-sensor-5aa86d)** — [Para dar início ao trabalho, aproveitámos o exemplo de código disponibilizado no site para, principalmente, perceber como funcionava o sensor de movimento RCWL-0516, e como poderia ser usado no nosso trabalho. ]
 - **[Web Serial (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)** — [Utilizámos para perceber como ligar o Chrome ao Arduino pela porta série USB. Usámos para perceber como a página iria receber a mensagem "Motion detected!" e "Motion stopped!" ]
