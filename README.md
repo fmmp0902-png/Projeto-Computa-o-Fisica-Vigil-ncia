@@ -59,9 +59,9 @@ A intenção é essencialmente artística e expressiva, não procurando resolver
 
 | Pino do Arduino | Ligado a |
 |-----------------|----------|
-| [D8] | [Sensor RCWL-0516] |
-| [D4] | [LED] |
-| Porta USB do Arduino| [Alimentação, carregamento do código e porta série ] |
+| D8 | Sensor RCWL-0516 |
+| D4 | LED |
+| Porta USB do Arduino| Alimentação, carregamento do código e porta série |
 
 ## d) MCU + Algoritmo
 
