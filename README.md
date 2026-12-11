@@ -174,7 +174,7 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 - **Iteração 3:** [Depois de alguns teste, definimos que o que iria detetar o movimento seria o sensor e não a câmara, provocando mais desconforto ao observador. A câmara continua ligada, no entanto não deteta movimento servindo apenas como objeto que provoca quem por ali passa.]
 - **Iteração 4:** [Para facilitar a conexão dos fios ao Arduino, acrescentámos um Grove Base Shield V2 que permite ligar o sensor com um unico conjunto de fios ao invés de 4 fios soltos nos pinos do Arduino]
 - **Iteração 5:** [Acrescentámos também um LED ao pino 4, que acende enquanto o sensor deteta movimento. Serve como uma confirmação no circuito para testar o sensor antes de ligar a página.]
-- **Dificuldades:** [Tivemos dificuldade inicial no código porque não entendíamos onde estava o erro, após conversar-mos com o professor entemos oque tinha de alterar e acrescentar e desta forma conseguimos ( ainda com alguma dificuldade e demora) conectar o necessário.]
+- **Dificuldades:** Tivemos dificuldade inicial no código porque não entendíamos onde estava o erro, após conversar-mos com o professor entemos oque tinha de alterar e acrescentar e desta forma conseguimos ( ainda com alguma dificuldade e demora) conectar o necessário.
 
 ## Uso de IA
 
