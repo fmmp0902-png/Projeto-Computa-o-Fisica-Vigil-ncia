@@ -170,8 +170,10 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 [Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
 
-- **Iteração 1:** [ ]
-- **Iteração 2:** [ ]
+- **Iteração 1:** [ Primeiramente pretendiamos combinar a câmara externa, um sensor de movimento e um speaker. A ideia seria a câmara detetar o movimento e o sensor confirmar a presença, o speaker que estaria ligado ao Arduino, emitia o som. ]
+- **Iteração 2:** [ Acabámos por descartar a utilização do speaker e optámos por utilizar as colunas do computador, com um oscilador do navegador. Desta forma simplificámos a montagem, ficando só com o sensor de movimento e a câmara. ]
+
+- **Iteração 3:** [ Nos testes, ]
 
 ## Uso de IA
 
