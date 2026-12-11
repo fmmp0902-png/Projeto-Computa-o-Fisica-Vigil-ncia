@@ -21,10 +21,8 @@ Como proposta de instalação, queremos convidar o observador a refletir sobre a
 ## b) Referências
 
 
-- **[ LOZANO-HEMMER- Zoom Pavilion ](https://www.lozano-hemmer.com/zoom_pavilion.php)** — [O que mais nos interessou e inspirou nesta instalação, é a análise e deteção feita pelas câmaras, e que nos é demonstrada ao mesmo tempo, e por estarmos constantemente a ser observados, torna-se desconfortável e inquietante para o espetador.]
-- **[LOZANO-HEMMER- Recognition](https://www.lozano-hemmer.com/recognition.php)** — [Desta peça retirámos como a análise e reconhecimento facial pode ser demonstrada, e da dimensão e potencial que pode ter.]
-
-![Referência visual](media/referencia-01.jpg)
+- **[ LOZANO-HEMMER- Zoom Pavilion ](https://www.lozano-hemmer.com/zoom_pavilion.php)** — O que mais nos interessou e inspirou nesta instalação, é a análise e deteção feita pelas câmaras, e que nos é demonstrada ao mesmo tempo, e por estarmos constantemente a ser observados, torna-se desconfortável e inquietante para o espetador.
+- **[LOZANO-HEMMER- Recognition](https://www.lozano-hemmer.com/recognition.php)** — Desta peça retirámos como a análise e reconhecimento facial pode ser demonstrada, e da dimensão e potencial que pode ter.
 
 ## c) Inputs / Outputs
 
@@ -55,9 +53,7 @@ Como proposta de instalação, queremos convidar o observador a refletir sobre a
 
 ## Esquema do circuito
 
-[Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
-
-![Esquema do circuito](media/esquema.png)
+![Esquema do circuito](Esquema.jpeg)
 
 | Pino do Arduino | Ligado a |
 |-----------------|----------|
