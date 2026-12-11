@@ -59,20 +59,55 @@ A intenção é essencialmente artística e expressiva, não procurando resolver
 
 | Pino do Arduino | Ligado a |
 |-----------------|----------|
-| [A0] | [sinal do LDR] |
-| [13] | [LED] |
-| 5V / GND | [alimentação] |
+| [D8] | [Sensor RCWL-0516] |
+| [D4] | [LED] |
+| Porta USB do Arduino| [Alimentação, carregamento do código e porta série ] |
 
 ## d) MCU + Algoritmo
 
 ### Como funciona
 
-[Explicar a lógica: o que acontece no `setup()` (uma vez) e a cada volta do `loop()`. Pode ser texto, fluxograma ou pseudocódigo.]
+O Arduino lê o sensor e avisa o computador pela porta série sempre que o estado do movimento muda. O computador, através de uma página web em p5.js aberta no Chrome, recebe essas mensagens e emite o apito nas colunas.
 
+`void setup() {
+  pinMode(led, OUTPUT);      // initalize LED as an output
+  pinMode(sensor, INPUT);    // initialize sensor as an input
+  Serial.begin(115200);        // initialize serial
+}
+
+void loop(){
+  val = digitalRead(sensor);   // read sensor value
+  if (val == HIGH) {           // check if the sensor is HIGH
+    digitalWrite(led, HIGH);   // turn LED ON
+    
+    if (state == LOW) {
+      Serial.println("Motion detected!"); 
+      state = HIGH;       // update variable state to HIGH
+    }
+  } 
+  else {
+      digitalWrite(led, LOW); // turn LED OFF
+      
+      if (state == HIGH){
+        Serial.println("Motion stopped!");
+        state = LOW;       // update variable state to LOW
+    }
+  }
+}
+`
 ```text
-SE [condição, ex.: valor do sensor < limiar]
-ENTÃO [ação, ex.: liga o LED]
-SENÃO [ação, ex.: desliga o LED]
+ setup()   (uma vez)
+  configura o pino 4 como saída (LED)
+  configura o pino 8 como entrada (sensor, porta Grove D8 do shield)
+  inicia a porta série a 115200 baud
+
+loop()    (repete continuamente)
+  lê o pino 8
+  SE o sensor está em HIGH
+  ENTÃO acende o LED
+        SE o estado anterior era LOW: envia "Motion detected!" e guarda estado = HIGH
+  SENÃO apaga o LED
+        SE o estado anterior era HIGH: envia "Motion stopped!" e guarda estado = LOW
 ```
 
 ### Calibração
