@@ -160,11 +160,11 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ## Registo do protótipo
 
-[Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
+
 
 ![Protótipo em uso](media/prototipo-01.jpg)
 
-**Vídeo:** [link para YouTube / Vimeo, ou ficheiro em `media/`]
+**Vídeo:** [https://youtu.be/Ol068-DBCZk?is=dTWo9QBZUKSErTXL`] 
 
 ## Processo
 
@@ -177,8 +177,7 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ## Uso de IA
 
-[Que ferramentas de IA foram usadas (ChatGPT, Claude, Copilot…) e para quê. Indicar que partes do código ou do texto foram geradas ou assistidas. Se não foi usada, escrever «Não foi usada IA».]
-
+Para o trabalho foi usado o Claude (Code), foi uma ajuda muito grande para avançar com o código, e conseguir entender os porquês e como. O main.cpp foi feito através de pesquisa (links mencionados anteriormente) e o resto do código (Index.html...) foi feito através do claude enquanto investigávamos também online, fomos sempre alterando o necessário introduzindo a pesquisa e as nossas perguntas em prompt para o Claude poder refazer o código da forma certa.
 ---
 
 ## Como reproduzir este projeto
