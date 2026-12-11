@@ -6,7 +6,7 @@
 <script src="p5.min.js"></script>
 <script>if (typeof p5 === "undefined") { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"><\/script>'); }</script>
 <style>
-  body { margin: 0; background: #000; color: #0f0; font-family: monospace; }
+  body { margin: 0; overflow: hidden; background: #000; color: #0f0; font-family: monospace; }
   #ui { position: fixed; top: 8px; left: 8px; z-index: 2; background: #000a; padding: 6px; }
   button { font-family: monospace; }
   canvas { display: block; }
@@ -57,6 +57,7 @@ let mascara = new Uint8Array(W * H);
 // série
 let escritor = null;
 let pirAtivo = false, ultimoPir = -1e9;
+let ultimaLinha = '';
 
 // áudio de teste (sem Arduino)
 let audioCtx = null;
@@ -68,13 +69,14 @@ let ultimoMovimento = 0, ultimoTom = 0;
 let aRepetir = [];               // [{due, f}]
 
 function setup() {
-  createCanvas(640, 480);
+  createCanvas(windowWidth, windowHeight);   // ocupa o ecrã todo
   pixelDensity(1);
   iniciaCamara(null);
   document.getElementById('camera').onchange = (e) => iniciaCamara(e.target.value);
 
   document.getElementById('btnArduino').onclick = ligarArduino;
   document.getElementById('btnSom').onclick = () => { iniciaAudio(); };
+  ligacaoAutomatica();
 }
 
 // ---------- câmara (escolha entre a do portátil e uma externa) ----------
@@ -106,6 +108,10 @@ async function listaCameras() {
     const ativa = faixa && faixa.getSettings().deviceId;
     if (ativa) sel.value = ativa;
   } catch (e) {}
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
 }
 
 function keyPressed() {
@@ -173,13 +179,26 @@ async function ligarArduino() {
   iniciaAudio();
   try {
     const porta = await navigator.serial.requestPort();
-    await porta.open({ baudRate: 115200 });
-    escritor = porta.writable.getWriter();
-    lerPorta(porta);
+    await abrirPorta(porta);
   } catch (e) {
     alert('Não consegui abrir a porta: ' + e.message +
           '\n(Fecha o monitor série do PlatformIO, que ocupa a porta.)');
   }
+}
+
+async function abrirPorta(porta) {
+  await porta.open({ baudRate: 115200 });
+  escritor = porta.writable.getWriter();
+  lerPorta(porta);
+}
+
+// se o Chrome já tem permissão para a porta, liga sozinho ao abrir a página
+async function ligacaoAutomatica() {
+  if (!('serial' in navigator)) return;
+  try {
+    const portas = await navigator.serial.getPorts();
+    if (portas.length) { iniciaAudio(); await abrirPorta(portas[0]); }
+  } catch (e) {}
 }
 
 async function lerPorta(porta) {
@@ -187,17 +206,25 @@ async function lerPorta(porta) {
   porta.readable.pipeTo(dec.writable);
   const reader = dec.readable.getReader();
   let buf = '';
-  while (true) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buf += value;
-    let i;
-    while ((i = buf.indexOf('\n')) >= 0) {
-      const linha = buf.slice(0, i).trim();
-      buf = buf.slice(i + 1);
-      if (linha === 'PIR,1') { pirAtivo = true; ultimoPir = millis(); }
-      else if (linha === 'PIR,0') { pirAtivo = false; }
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += value;
+      let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const linha = buf.slice(0, i).trim();
+        buf = buf.slice(i + 1);
+        ultimaLinha = linha;
+        if (linha === 'PIR,1' || /detected/i.test(linha)) { pirAtivo = true; ultimoPir = millis(); }
+        else if (linha === 'PIR,0' || /stopped/i.test(linha)) { pirAtivo = false; }
+      }
     }
+  } catch (e) {
+    ultimaLinha = 'erro: ' + e.message;
+  } finally {
+    // cabo desligado ou porta fechada: sem sinal, sem som
+    pirAtivo = false; escritor = null;
   }
 }
 
@@ -281,18 +308,33 @@ function draw() {
 
   // ---- visualização (para afinar; esconde com a tecla d) ----
   if (mostrarImagem) {
-    const k = width / W;
-    image(video, 0, 0, width, height);
+    // a imagem enche o ecrã todo (corta um pouco as margens, sem deformar)
+    const k = Math.max(width / W, height / H);
+    const ox = (width - W * k) / 2, oy = (height - H * k) / 2;
+    image(video, ox, oy, W * k, H * k);
     noStroke(); fill(255, 0, 0, 90);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      if (mascara[y * W + x]) rect(x * k, y * k, k, k);
+      if (mascara[y * W + x]) rect(ox + x * k, oy + y * k, k, k);
     }
-    if (cx !== null) { fill(0, 255, 0); circle(cx * k, cy * k, 16); }
+    if (cx !== null) { fill(0, 255, 0); circle(ox + cx * k, oy + cy * k, 16); }
+  }
+
+  // ---- sobreposição: o "LED" no ecrã e o aviso de deteção ----
+  noStroke();
+  fill(pirAtivo ? color(255, 40, 40) : color(60));
+  circle(width - 24, 24, 20);                       // espelha o LED do pino 4
+  if (presente) {
+    const pulso = 0.5 + 0.5 * Math.sin(agora / 150);
+    noFill(); stroke(255, 0, 0, 120 + 100 * pulso); strokeWeight(8);
+    rect(4, 4, width - 8, height - 8);
+    noStroke(); fill(255, 0, 0, 160 + 90 * pulso);
+    textFont('monospace'); textSize(22); textAlign(LEFT, BOTTOM);
+    text('● DETETADO', 16, height - 14);
   }
 
   const estado = presente ? 'PRESENTE' : (cx !== null ? 'movimento (sem PIR)' : '-');
   document.getElementById('estado').textContent =
-    ` ${estado} | PIR:${pirAtivo ? 1 : 0} | px:${contagem} | série:${escritor ? 'ligada' : 'não'}`;
+    ` ${estado} | PIR:${pirAtivo ? 1 : 0} | px:${contagem} | série:${escritor ? 'ligada' : 'não'} | recebido:${ultimaLinha || '-'}`;
 }
 </script>
 </body>
