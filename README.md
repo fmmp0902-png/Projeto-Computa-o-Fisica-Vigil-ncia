@@ -13,6 +13,7 @@
 ## a) Conceito / Motivação
 
 O objeto surge da intenção de questionar a relação que estabelecemos com a tecnologia e a forma como esta influencia a nossa perceção de privacidade e segurança. Destina-se a qualquer pessoa que interaja com a instalação, colocando-a numa situação em que se sente observada, mesmo sem existir uma vigilância real por parte da câmara. A escolha de utilizar uma câmara visível e um detetor de movimento discreto procura explorar a diferença entre aquilo que vemos e aquilo que desconhecemos, criando uma falsa sensação de controlo e observação.
+
 A intenção é essencialmente artística e expressiva, não procurando resolver um problema concreto, mas provocar desconforto, dúvida e reflexão. Pretende-se que o público questione o funcionamento dos dispositivos tecnológicos que o rodeiam e a facilidade com que acredita estar a ser observado ou controlado. O objeto procura demonstrar que, por vezes, a simples possibilidade de estarmos a ser vigiados é suficiente para condicionar o nosso comportamento, mesmo quando essa vigilância não acontece verdadeiramente.
 
 ## b) Referências
@@ -138,11 +139,11 @@ a cada imagem desenhada:
 
 | Situação | Valor lido |
 |----------|-----------:|
-| [Sem movimentos à frente do sensor] | [ LOW (0) Sem mensagens no Serial Monitor ] |
-| [Movimento à frente do sensor] | [ HIGH (1) aparece `Motion detected!`] |
-| [Movimento termina] | [ LOW (0) aparece `Motion stopped!`] |
-| [LED (Pino 4)] | [ Apagado sem movimento e acesso quando o sensor está em HIGH ] |
-| **Limiar escolhido** | **[ Não aplicável (saída digital) ]** |
+| Sem movimentos à frente do sensor |  LOW (0) Sem mensagens no Serial Monitor  |
+| Movimento à frente do sensor | HIGH (1) aparece `Motion detected!` |
+| Movimento termina | LOW (0) aparece `Motion stopped!` |
+| LED (Pino 4) | Apagado sem movimento e acesso quando o sensor está em HIGH |
+| **Limiar escolhido** | **Não aplicável (saída digital)** |
 
 ### Código
 
