@@ -121,7 +121,8 @@ if (agora - ultimoTom >= intervalo) {
   toca(f, duracao);
   ultimoTom = agora;
 }
-``
+```
+
 ```text
 ao receber "Motion detected!"  →  sensor ativo
 ao receber "Motion stopped!"   →  sensor inativo
