@@ -175,7 +175,6 @@ COLOCAR IMAGENS!- nota matilde
 ## Uso de IA
 
 Para o trabalho foi usado o Claude (Code), foi uma ajuda muito grande para avançar com o código, e conseguir entender os porquês e como. O main.cpp foi feito através de pesquisa (links mencionados anteriormente) e o resto do código (Index.html...) foi feito através do claude enquanto investigávamos também online, fomos sempre alterando o necessário introduzindo a pesquisa e as nossas perguntas em prompt para o Claude poder refazer o código da forma certa.
----
 
 ## Como reproduzir este projeto
 
